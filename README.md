@@ -6,8 +6,8 @@
 
 | Сервис | Директория | Порт | Docker Hub |
 |---|---|---|---|
-| ToDo-сервис | [`todo_app/`](todo_app) | 8000 | `<DOCKERHUB_USER>/todo-service:latest` |
-| Сокращение ссылок | [`shorturl_app/`](shorturl_app) | 8001 | `<DOCKERHUB_USER>/shorturl-service:latest` |
+| ToDo-сервис | [`todo_app/`](todo_app) | 8000 | [`simplyigor/todo-service:latest`](https://hub.docker.com/r/simplyigor/todo-service) |
+| Сокращение ссылок | [`shorturl_app/`](shorturl_app) | 8001 | [`simplyigor/shorturl-service:latest`](https://hub.docker.com/r/simplyigor/shorturl-service) |
 
 Автоматическая документация (Swagger UI) доступна по адресу `/docs` у каждого сервиса:
 - http://localhost:8000/docs — ToDo
@@ -78,8 +78,8 @@ uvicorn main:app --reload --port 8001
 ### 1. Сборка образов
 
 ```bash
-docker build -t <DOCKERHUB_USER>/todo-service:latest todo_app/
-docker build -t <DOCKERHUB_USER>/shorturl-service:latest shorturl_app/
+docker build -t simplyigor/todo-service:latest todo_app/
+docker build -t simplyigor/shorturl-service:latest shorturl_app/
 ```
 
 ### 2. Создание именованных томов
@@ -92,15 +92,17 @@ docker volume create shorturl_data
 ### 3. Запуск контейнеров
 
 ```bash
-docker run -d --name todo -p 8000:80 -v todo_data:/app/data <DOCKERHUB_USER>/todo-service:latest
-docker run -d --name shorturl -p 8001:80 -v shorturl_data:/app/data <DOCKERHUB_USER>/shorturl-service:latest
+docker run -d --name todo -p 8000:80 -v todo_data:/app/data simplyigor/todo-service:latest
+docker run -d --name shorturl -p 8001:80 -v shorturl_data:/app/data simplyigor/shorturl-service:latest
 ```
 
 ### Запуск готовых образов с Docker Hub
 
+Образы собраны под `linux/amd64` и `linux/arm64`.
+
 ```bash
-docker run -d -p 8000:80 -v todo_data:/app/data <DOCKERHUB_USER>/todo-service:latest
-docker run -d -p 8001:80 -v shorturl_data:/app/data <DOCKERHUB_USER>/shorturl-service:latest
+docker run -d -p 8000:80 -v todo_data:/app/data simplyigor/todo-service:latest
+docker run -d -p 8001:80 -v shorturl_data:/app/data simplyigor/shorturl-service:latest
 ```
 
 ### Альтернатива: docker compose
